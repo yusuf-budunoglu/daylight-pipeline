@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: open_meteo
+    description: Raw daily weather/daylight data landed by the Prefect flow (flows/ingest.py).
+    schema: "{{ var('raw_schema') }}"
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 24, period: hour}
+        error_after: {count: 72, period: hour}
+    tables:
+      - name: open_meteo_daily
+        description: One row per city and calendar day, as returned by the Open-Meteo archive API.
+        columns:
+          - name: city_id
+            description: City key from seeds/cities.csv.
+          - name: date
+            description: Calendar day in the city's local timezone.
+          - name: _loaded_at
+            description: UTC timestamp of the ingestion run that wrote the row.

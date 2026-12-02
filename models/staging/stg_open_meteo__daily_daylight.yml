@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_open_meteo__daily_daylight
+    description: >
+      Daily daylight and sunshine per city, cleaned from the raw Open-Meteo archive.
+      Grain: one row per city_id + observation_date. Durations are converted from seconds to hours.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [city_id, observation_date]
+      - column_lte_column:
+          arguments:
+            column_name: sunshine_hours
+            other_column: daylight_hours
+    columns:
+      - name: city_id
+        description: Key of the city (see the `cities` seed).
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('cities')
+                field: city_id
+      - name: observation_date
+        description: Calendar day in the city's local timezone.
+        data_tests:
+          - not_null
+      - name: daylight_hours
+        description: Hours between sunrise and sunset (theoretical maximum sunshine).
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 24
+      - name: sunshine_hours
+        description: Hours of actual direct sunshine, as modelled by Open-Meteo.
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 24
+      - name: shortwave_radiation_mj_m2
+        description: Daily sum of shortwave solar radiation in MJ per square metre.
+        data_tests:
+          - accepted_range:
+              arguments:
+                min_value: 0
+      - name: loaded_at
+        description: UTC timestamp of the ingestion run that wrote the row.
+        data_tests:
+          - not_null

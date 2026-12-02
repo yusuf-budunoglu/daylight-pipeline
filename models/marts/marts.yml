@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: mart_city_monthly_daylight
+    description: City-by-month summary of daylight, sunshine and radiation. Grain city_id + month_start.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [city_id, month_start]
+    columns:
+      - name: city_id
+        description: Key of the city.
+        data_tests: [not_null]
+      - name: city_name
+        description: Display name of the city.
+      - name: country
+        description: Country of the city.
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+      - name: days_observed
+        description: Number of days with data in the month (fewer than the calendar days means a partial month).
+      - name: avg_daylight_hours
+        description: Mean daily daylight (sunrise to sunset) in hours.
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 24}
+      - name: min_daylight_hours
+        description: Shortest day of the month, in hours.
+      - name: max_daylight_hours
+        description: Longest day of the month, in hours.
+      - name: avg_sunshine_hours
+        description: Mean daily direct sunshine in hours.
+      - name: avg_radiation_mj_m2
+        description: Mean daily shortwave radiation in MJ per square metre.
+
+  - name: mart_daylight_gap
+    description: >
+      Possible daylight hours versus real sunshine hours per city and month.
+      The gap is the daylight lost to cloud. Grain city_id + month_start.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [city_id, month_start]
+    columns:
+      - name: city_id
+        description: Key of the city.
+        data_tests: [not_null]
+      - name: city_name
+        description: Display name of the city.
+      - name: country
+        description: Country of the city.
+      - name: month_start
+        description: First day of the month.
+      - name: days_observed
+        description: Days with data in the month.
+      - name: possible_daylight_hours
+        description: Total daylight hours in the month (sum over days).
+      - name: sunshine_hours
+        description: Total direct sunshine hours in the month (sum over days).
+      - name: daylight_gap_hours
+        description: possible_daylight_hours minus sunshine_hours.
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0}
+      - name: sunshine_share
+        description: Sunshine hours divided by possible daylight hours (0 to 1).
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 1}

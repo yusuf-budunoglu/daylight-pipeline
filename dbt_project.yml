@@ -1,0 +1,26 @@
+name: velux_daylight
+version: "1.0.0"
+config-version: 2
+profile: velux_daylight
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  raw_schema: raw   # where the Prefect flow lands data (SNOWFLAKE: set to your RAW schema)
+
+seeds:
+  velux_daylight:
+    +schema: reference
+
+models:
+  velux_daylight:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

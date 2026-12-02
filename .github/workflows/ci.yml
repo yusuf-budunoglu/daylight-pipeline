@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: .
+      PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # Short range keeps CI fast and polite to the free API.
+      - name: Ingest a short date range (twice, to prove the load is idempotent)
+        run: |
+          python flows/ingest.py --start 2025-01-01 --end 2025-01-31
+          python flows/ingest.py --start 2025-01-01 --end 2025-01-31
+
+      - name: dbt build (seed, models, tests)
+        run: dbt build
+
+      - name: dbt source freshness
+        run: dbt source freshness

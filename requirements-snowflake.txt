@@ -1,0 +1,3 @@
+# Optional: only needed for the Snowflake target (not installed or run in this repo's CI).
+dbt-snowflake
+snowflake-connector-python[pandas]
