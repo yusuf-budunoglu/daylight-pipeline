@@ -89,7 +89,7 @@ The Snowflake loader writes to a temporary stage table with `write_pandas` and t
 - **Lineage columns on the raw table.** `_loaded_at` drives the freshness check; `_source_file` points to the landed file. Both made the incident diagnosis fast.
 - **Staging does typing and units only.** No deduplication or business logic in staging. If data is wrong, I want a test to fail and the cause fixed upstream.
 - **One config file for the city list.** The seed feeds both the flow and dbt, so they cannot drift apart. The `relationships` test still catches a city that is ingested but not in the seed.
-- **Own generic tests instead of `dbt_utils`.** Three short macros, no package dependency, easy to read in an interview.
+- **Own generic tests instead of `dbt_utils`.** Three short macros, no package dependency, easy to read in review.
 - **Retries on extract only.** The network call is the part that fails transiently (I saw connection resets from the API during development, and the retries recovered). Landing and loading are local and deterministic.
 - **Same file, two warehouses.** DuckDB for fast local and CI runs; Snowflake via profile target and loader option. The SQL avoids warehouse-specific functions where possible (`date_trunc`, casts).
 - **Schemas named as-is.** A `generate_schema_name` override gives `staging` and `marts` instead of `<target>_staging`.
