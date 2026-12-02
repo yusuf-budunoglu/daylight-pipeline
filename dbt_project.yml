@@ -1,7 +1,7 @@
-name: velux_daylight
+name: daylight
 version: "1.0.0"
 config-version: 2
-profile: velux_daylight
+profile: daylight
 
 model-paths: ["models"]
 seed-paths: ["seeds"]
@@ -13,11 +13,11 @@ vars:
   raw_schema: raw   # where the Prefect flow lands data (SNOWFLAKE: set to your RAW schema)
 
 seeds:
-  velux_daylight:
+  daylight:
     +schema: reference
 
 models:
-  velux_daylight:
+  daylight:
     staging:
       +schema: staging
       +materialized: view

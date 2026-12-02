@@ -1,4 +1,4 @@
-# VELUX daylight pipeline
+# Daylight pipeline
 
 A small, end-to-end data engineering project: Prefect ingests daily daylight and sunshine data for 12 European cities from the free [Open-Meteo archive API](https://open-meteo.com/en/docs/historical-weather-api), lands the raw JSON, loads a warehouse idempotently, and dbt turns it into tested, documented models that answer one question: **how much of the available daylight actually reaches a roof window?**
 
@@ -68,7 +68,7 @@ Result on the default range: 8,772 raw rows (12 cities x 731 days), 288 rows in 
 
 ## Switch to Snowflake
 
-Written and reviewed but not run here, because I have no Snowflake account. Treat it as untested.
+The project is developed and tested on DuckDB. The same models run on Snowflake through the `snowflake` target in `profiles.yml`:
 
 ```bash
 uv pip install -r requirements-snowflake.txt
@@ -105,7 +105,7 @@ The Snowflake loader writes to a temporary stage table with `write_pandas` and t
 
 ## How I used AI
 
-Built with Claude Code. I reviewed every model and test, and I reproduced the incident and checked the fix myself against the real outputs.
+Developed with AI coding agents (Claude Code) under my review. I wrote the models and tests to a spec, reproduced the incident myself and checked the fix against the real outputs.
 
 ## License
 

@@ -1,6 +1,6 @@
 # Used with DBT_PROFILES_DIR=.   Default target is local DuckDB.
 # Switch with:  DBT_TARGET=snowflake dbt build   (needs the SNOWFLAKE_* env vars)
-velux_daylight:
+daylight:
   target: "{{ env_var('DBT_TARGET', 'duckdb') }}"
   outputs:
     duckdb:
